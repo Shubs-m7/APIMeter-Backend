@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
-import { getServerSession, Session } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { Session } from "next-auth";
+import { auth } from "@/lib/auth";
 import { createErrorResponse } from "./api-error";
 
 type AuthenticatedHandler = (
@@ -12,7 +12,7 @@ type AuthenticatedHandler = (
 export function withAuth(handler: AuthenticatedHandler) {
   return async (req: NextRequest, context: any) => {
     try {
-      const session = await getServerSession(authOptions);
+      const session = await auth();
 
       if (!session || !session.user) {
         return createErrorResponse("Authentication required.", 401, "AUTH_REQUIRED");

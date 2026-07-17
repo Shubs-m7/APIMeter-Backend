@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
     
     const parseResult = registerSchema.safeParse(body);
     if (!parseResult.success) {
-      return createErrorResponse(parseResult.error.errors[0].message, 400);
+      return createErrorResponse(parseResult.error.issues[0].message, 400);
     }
 
     const { email, password, name } = parseResult.data;

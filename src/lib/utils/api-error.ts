@@ -31,7 +31,7 @@ export function createSuccessResponse(data: any, meta?: any, status: number = 20
 }
 
 export function formatZodError(error: ZodError) {
-  const firstError = error.errors[0];
+  const firstError = error.issues[0];
   const message = firstError ? `${firstError.path.join('.')}: ${firstError.message}` : "Validation failed";
   return createErrorResponse(message, 400, "VALIDATION_FAILED");
 }
